@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>LUMIRA Beauty</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #fff7f9;
+  text-align: center;
+}
+
+h1 {
+  color: #cc6699;
+}
+
+.product {
+  margin: 20px;
+}
+
+button {
+  padding: 10px;
+  font-size: 16px;
+  background: #e699cc;
+  border: none;
+}
+
+input {
+  width: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌸 LUMIRA Beauty</h1>
+<p>Přírodní kosmetika pro každý den</p>
+
+<div class="product">
+  Pleťový krém (200 Kč)
+  <input type="number" id="krem" value="0">
+</div>
+
+<div class="product">
+  Sérum (350 Kč)
+  <input type="number" id="serum" value="0">
+</div>
+
+<div class="product">
+  Balzám na rty (120 Kč)
+  <input type="number" id="balzam" value="0">
+</div>
+
+<br>
+
+<p>Jméno: <input type="text" id="jmeno"></p>
+<p>Email: <input type="text" id="email"></p>
+<p>Telefon: <input type="text" id="telefon"></p>
+
+<h2>Celková cena: <span id="cena">0</span> Kč</h2>
+
+<button onclick="vypocet()">Spočítat</button>
+<button onclick="odeslat()">ODESLAT OBJEDNÁVKU</button>
+
+<script>
+
+function vypocet() {
+  let krem = document.getElementById("krem").value * 200;
+  let serum = document.getElementById("serum").value * 350;
+  let balzam = document.getElementById("balzam").value * 120;
+
+  let celkem = krem + serum + balzam;
+
+  document.getElementById("cena").innerText = celkem;
+}
+
+function odeslat() {
+  let jmeno = document.getElementById("jmeno").value;
+  let email = document.getElementById("email").value;
+  let telefon = document.getElementById("telefon").value;
+  let cena = document.getElementById("cena").innerText;
+
+  window.location.href = "mailto:app@kostka-skola.cz?subject=Objednavka&body=Jmeno: " + jmeno + "%0AEmail: " + email + "%0ATelefon: " + telefon + "%0ACena: " + cena + " Kč";
+}
+
+</script>
+
+</body>
+</html>
